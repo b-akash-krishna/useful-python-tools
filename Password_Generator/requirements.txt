@@ -1,0 +1,2 @@
+Flask>=2.0
+# Optional: pip install zxcvbn if you want a better strength meter

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Password Generator</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Password Generator</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flashes">
+        {% for category, msg in messages %}
+          <li class="flash {{ category }}">{{ msg }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" id="gen-form">
+      <label>
+        Length
+        <input type="number" name="length" id="length" min="1" max="256" value="{{ form.length }}">
+      </label>
+
+      <label><input type="checkbox" name="uppercase" id="uppercase" {% if form.uppercase %}checked{% endif %}> Include uppercase</label>
+      <label><input type="checkbox" name="numbers" id="numbers" {% if form.numbers %}checked{% endif %}> Include numbers</label>
+      <label><input type="checkbox" name="special" id="special" {% if form.special %}checked{% endif %}> Include special characters</label>
+
+      <div class="controls">
+        <button type="submit">Generate</button>
+        <button type="button" id="generate-ajax">Generate (AJAX)</button>
+      </div>
+    </form>
+
+    <section class="result">
+      <label>Generated password</label>
+      <div class="result-row">
+        <input id="password" readonly value="{{ password or '' }}">
+        <button id="copy-btn">Copy</button>
+      </div>
+
+      <div id="strength" class="strength">
+        <div class="bar" id="strength-bar" style="width:0%"></div>
+        <div class="label" id="strength-label"></div>
+      </div>
+    </section>
+
+    <p class="note">Tip: Use the AJAX button to generate without reloading the page.</p>
+  </main>
+
+  <script src="/static/script.js"></script>
+  <script>
+    // Set initial strength based on server-generated password
+    document.addEventListener('DOMContentLoaded', function(){
+      const pwd = document.getElementById('password').value;
+      if(pwd) updateStrength(pwd);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+.env
+.venv
+venv/
+.envrc
+
+# VSCode
+.vscode/
+
+# macOS
+.DS_Store
+
+# downloads folder used by downloader app
+YT_Video_Downloader/downloads/
+
+# other
+*.log

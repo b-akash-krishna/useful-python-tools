@@ -1,0 +1,5 @@
+body{font-family:Inter,Segoe UI,Arial,sans-serif}
+.card{border-radius:12px}
+#dir-list button{margin-right:6px;margin-bottom:6px}
+#format-select{min-width:320px}
+.container{max-width:840px}
